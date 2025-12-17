@@ -1,0 +1,138 @@
+/* Universal Text Color Override - aggressive approach to fix "black text" */
+*, *:before, *:after {
+    color: #c5c8d4 !important; /* Cool Grey/White Text */
+    border-color: #2b304a !important; /* Blue-grey borders */
+}
+
+/* Base Layout & Colors */
+body, html,
+.tw-sticky.tw-z-pinned-header {
+    background-color: #0b0c15 !important; /* Deep Midnight Blue */
+}
+
+/* Panels/Cards - High Contrast from Background */
+/* Including more specific bootstrap/utility classes often used */
+.bg-white, .card, .panel, .box, .container, .content, 
+div[style*="background-color: white"], 
+div[style*="background-color: rgb(255, 255, 255)"],
+div[class*="bg-"],
+table, thead, tbody, th, td, tr,
+.banner, .alert, .jumbotron,
+#WorkModeBanner-hybrid-root, [id*="WorkMode"],
+.breadcrumb, nav {
+    background-color: #1c1e2e !important; /* Lighter Midnight Blue */
+    background-image: none !important; /* Remove any light gradients */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.6) !important;
+}
+
+/* Input Fields */
+input, textarea, select, .form-control {
+    background-color: #0f101a !important; /* Very dark blue input bg */
+    color: #ffffff !important;
+    border: 1px solid #3d4465 !important;
+}
+input::placeholder, textarea::placeholder {
+    color: #6a708b !important;
+}
+
+/* Links */
+a, .btn-link {
+    color: #82aaff !important; /* Bright accessible blue */
+    text-decoration: none;
+}
+a:hover {
+    color: #bcd4ff !important;
+    text-decoration: underline;
+}
+
+/* Fix for those orange headings - changing to a Vibrant Orange-Gold */
+h1, h2, h3, h4, h5, h6, 
+.text-orange, .text-warning, 
+span[style*="color: orange"], 
+span[style*="color: #f"], span[style*="color:#f"],
+span[style*="color: #e"], span[style*="color:#e"],
+span[style*="color: #F"], span[style*="color:#F"],
+span[style*="color: #E"], span[style*="color:#E"] {
+    color: #ffab40 !important; /* Vibrant Orange Gold */
+}
+
+/* Button overrides */
+.btn, button {
+    background-color: #29304d !important;
+    color: #fff !important;
+    border: 1px solid #3e4a6e !important;
+}
+.btn:hover {
+    background-color: #38426b !important;
+}
+
+/* Primary buttons - often "Submit" */
+.btn-primary, button[class*="primary"] {
+    background-color: #3e64ff !important; /* Vivid Blue */
+    border: none !important;
+}
+
+/* Code blocks / Pre */
+pre, code, .code {
+    background-color: #08090f !important; /* Almost black */
+    color: #89ddff !important; /* Cyan for code */
+    border: 1px solid #2b304a !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: #0b0c15;
+}
+::-webkit-scrollbar-thumb {
+    background: #2b304a;
+    border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3e64ff;
+}
+
+/* Selection Highlight */
+::selection {
+    background: #3e64ff;
+    color: white;
+}
+
+/* Fix for menu/list items turning white on hover */
+/* Targeted Tailwind Overrides for "hover:tw-bg-primary-light-10" and friends */
+li:hover, tr:hover, 
+.dropdown-item:hover, 
+.list-group-item:hover,
+a:hover, 
+div[role="button"]:hover,
+label:hover,
+[class*="hover:tw-bg-"]:hover {
+    background-color: #2b304a !important; /* Force dark blue-grey hover */
+    color: #ffffff !important;
+}
+
+/* Specific Breadcrumb Fix */
+.breadcrumb-item, .breadcrumb-item a {
+    color: #82aaff !important;
+}
+.breadcrumb-item.active {
+    color: #c5c8d4 !important;
+}
+
+/* --- BANNER FIXES --- */
+/* Force all children of the work mode banner to inherit the dark background */
+#WorkModeBanner-hybrid-root *,
+[id*="WorkModeBanner"] * {
+    background-color: inherit !important;
+    color: inherit !important;
+}
+
+/* Enforce Minimum Font Size (11px) */
+small, .small, .text-xs, .text-xxs, .footnote, .caption,
+[style*="font-size: 10px"], [style*="font-size: 9px"], [style*="font-size: 8px"],
+[style*="font-size:10px"], [style*="font-size:9px"], [style*="font-size:8px"],
+[style*="font-size: 0.7rem"], [style*="font-size: 0.6rem"], [style*="font-size: 0.5rem"] {
+    font-size: 11px !important;
+}

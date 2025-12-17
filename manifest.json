@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "DAT Dark Theme",
+  "version": "1.1",
+  "description": "A natural dark theme for DataAnnotation.Tech with distinct panel contrast and readable colors.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.dataannotation.tech/*", "*://dataannotation.tech/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": ["*://*.dataannotation.tech/*", "*://dataannotation.tech/*"]
+    }
+  ]
+}
